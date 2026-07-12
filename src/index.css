@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Young+Serif&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('https://assets.website-files.com/6009ec8cda7f305645c9d91b/60176f9bb43e36419997ecfe_PPNeueMontreal-Book.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('https://assets.website-files.com/6009ec8cda7f305645c9d91b/60176f9b39c5673e51a86f5a_PPNeueMontreal-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Mondwest';
+  src: url('/PPMondwest-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+/* Marquee Scroll Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+/* Mobile speed adjustment */
+@media (max-width: 768px) {
+  .animate-marquee {
+    animation-duration: 12s;
+  }
+}
+
+/* Pause marquee on hover */
+.animate-marquee-container:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Particle Fade Out Animation for CTA Trails */
+@keyframes particleFadeOut {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3) rotate(var(--tw-rotate, 0deg));
+  }
+}
+
+.animate-particle-fade-out {
+  animation: particleFadeOut 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Theme defaults */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'PP Neue Montreal', 'Inter', sans-serif;
+  background-color: white;
+  color: #051A24;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark {
+  background-color: #000000;
+  color: #F6FCFF;
+}
+
+@keyframes glide {
+  0% { transform: translateX(-8%) rotate(0.4deg); }
+  50% { transform: translateX(8%) rotate(-0.4deg); }
+  100% { transform: translateX(-8%) rotate(0.4deg); }
+}
+
+.animate-glide {
+  display: inline-block;
+  animation: glide 20s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: translate(-50%, -20%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -15%) scale(1.1); opacity: 0.8; }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 8s ease-in-out infinite;
+}
+
+@keyframes fallFromTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-80px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fall-down {
+  animation: fallFromTop 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes rollFromTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-800px) rotate(-180deg) scale(0.6);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.animate-roll-down {
+  animation: rollFromTop 2.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
