@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function useInViewAnimation<T extends HTMLElement = HTMLDivElement>(threshold = 0.1) {
+export function useInViewAnimation<T extends HTMLElement = HTMLDivElement>(threshold = 0.05) {
   const ref = useRef<T | null>(null);
-  const [isInView, setIsInView] = useState(false);
+  const [isInView, setIsInView] = useState(true);
 
   useEffect(() => {
     const currentRef = ref.current;
@@ -12,7 +12,6 @@ export function useInViewAnimation<T extends HTMLElement = HTMLDivElement>(thres
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsInView(true);
-          observer.unobserve(entry.target);
         }
       },
       { threshold }

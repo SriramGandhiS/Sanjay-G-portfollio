@@ -54,7 +54,7 @@ function App() {
       {/* 1. HERO SECTION */}
       <section 
         ref={heroAnim.ref}
-        className={`w-full flex flex-col items-center text-center pt-16 md:pt-24 pb-8 relative z-10 opacity-0 ${
+        className={`w-full flex flex-col items-center text-center pt-16 md:pt-24 pb-8 relative z-10 ${
           heroAnim.isInView ? 'animate-fade-in-up' : ''
         }`}
       >
